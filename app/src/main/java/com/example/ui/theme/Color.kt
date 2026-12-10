@@ -1,0 +1,33 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Luminous Editorial Daylight Palette (Default — Inspired by Velora)
+val AlabasterCanvas = Color(0xFFF8F9FC)
+val PurePaperWhite = Color(0xFFFFFFFF)
+val SoftStoneSurface = Color(0xFFF1F2F7)
+val FrostedCardMist = Color(0xFFE9ECF5)
+val RoyalIndigo = Color(0xFF332F7A)
+val RoyalIndigoBright = Color(0xFF4B45B2)
+val SoftPeriwinkleTint = Color(0xFFECEBFF)
+val CoralRose = Color(0xFFE11D48)
+val CobaltBlue = Color(0xFF2563EB)
+val WarmAmberGold = Color(0xFFD97706)
+val EmeraldVerified = Color(0xFF16A34A)
+val InkCharcoal = Color(0xFF111322)
+val MutedCoolSlate = Color(0xFF686D82)
+val HairlineLight = Color(0xFFE5E7F0)
+
+// Refined Editorial Dark Palette (Toggleable)
+val MidnightCanvas = Color(0xFF0E1019)
+val MidnightCard = Color(0xFF161926)
+val MidnightElevated = Color(0xFF202436)
+val SoftIndigoLight = Color(0xFF9C98FF)
+val SoftRoseLight = Color(0xFFFB7185)
+val SoftCobaltLight = Color(0xFF60A5FA)
+val GoldAccentLight = Color(0xFFFBBF24)
+val EmeraldLight = Color(0xFF4ADE80)
+val CrispAlabasterText = Color(0xFFF4F5FA)
+val MutedNightSlate = Color(0xFF9AA0B8)
+val HairlineDark = Color(0xFF292E45)
+val ErrorCrimson = Color(0xFFE11D48)

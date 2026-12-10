@@ -1,0 +1,335 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, language/theme preferences, wallet balances, XP/level, and 18+ verification state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "darkModeEnabled": { "type": "boolean" },
+        "verifiedAdult": { "type": "boolean" },
+        "publicKeyFingerprint": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarResKey": { "type": "string" },
+        "coinsBalance": { "type": "integer" },
+        "diamondsBalance": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "totalGiftsSent": { "type": "integer" },
+        "totalGiftsReceived": { "type": "integer" },
+        "pkWins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "verifiedAdult", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Private ledger entry for coin top-ups, gift sends, and PK War support",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["TOP_UP", "GIFT_SENT", "PK_SUPPORT"] },
+        "title": { "type": "string" },
+        "coinsDelta": { "type": "integer" },
+        "xpGained": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "coinsDelta", "xpGained", "createdAt"]
+    },
+    "PkBattle": {
+      "title": "PkBattle",
+      "description": "Live two-creator PK Battle room with real-time gift score bars and streaks",
+      "type": "object",
+      "properties": {
+        "creatorUserId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["LIVE", "ENDED"] },
+        "leftHostName": { "type": "string" },
+        "leftAvatarKey": { "type": "string" },
+        "leftLevel": { "type": "integer" },
+        "leftScore": { "type": "integer" },
+        "leftStreak": { "type": "integer" },
+        "rightHostName": { "type": "string" },
+        "rightAvatarKey": { "type": "string" },
+        "rightLevel": { "type": "integer" },
+        "rightScore": { "type": "integer" },
+        "rightStreak": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "lastGiftLabel": { "type": "string" },
+        "lastSenderName": { "type": "string" },
+        "lastSenderLevel": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorUserId", "title", "category", "status", "leftHostName", "rightHostName", "leftScore", "rightScore", "createdAt", "updatedAt"]
+    },
+    "PrivateContact": {
+      "title": "PrivateContact",
+      "description": "User PII delivery address and contact phone isolated under user private subcollection",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "phone", "street", "city", "postalCode", "createdAt", "updatedAt"]
+    },
+    "MomentPost": {
+      "title": "MomentPost",
+      "description": "Social feed moment or trending Seed clip shared by creators",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "caption": { "type": "string" },
+        "seedTag": { "type": "string" },
+        "mediaKey": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "caption", "seedTag", "visibility", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "LiveStreamRoom": {
+      "title": "LiveStreamRoom",
+      "description": "QQ-style live shopping and social broadcast room with real-time metrics",
+      "type": "object",
+      "properties": {
+        "hostUserId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["LIVE", "ENDED"] },
+        "viewerCount": { "type": "integer" },
+        "gmvTotal": { "type": "number" },
+        "pinnedProductId": { "type": "string" },
+        "pinnedProductTitle": { "type": "string" },
+        "pinnedProductPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUserId", "hostName", "title", "category", "status", "viewerCount", "gmvTotal", "createdAt", "updatedAt"]
+    },
+    "LiveComment": {
+      "title": "LiveComment",
+      "description": "Translated live chat comment inside a live stream room",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "streamStatus": { "type": "string" },
+        "originalText": { "type": "string" },
+        "translatedText": { "type": "string" },
+        "sourceLang": { "type": "string" },
+        "targetLang": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "streamStatus", "originalText", "translatedText", "createdAt"]
+    },
+    "ReelItem": {
+      "title": "ReelItem",
+      "description": "Short vertical reel video with offline edit metadata and cloud backup status",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "filterName": { "type": "string" },
+        "captionOverlay": { "type": "string" },
+        "trimStartMs": { "type": "integer" },
+        "trimEndMs": { "type": "integer" },
+        "cloudBackedUp": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "creatorName", "title", "videoUrl", "visibility", "cloudBackedUp", "likesCount", "createdAt", "updatedAt"]
+    },
+    "BuddyListing": {
+      "title": "BuddyListing",
+      "description": "Matchmaking, verified 18+ companion persona, or gaming buddy profile",
+      "type": "object",
+      "properties": {
+        "ownerUserId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "category": { "type": "string", "enum": ["MATCH", "COMPANION", "GAMING"] },
+        "personaRole": { "type": "string" },
+        "gender": { "type": "string" },
+        "maritalStatus": { "type": "string" },
+        "city": { "type": "string" },
+        "languages": { "type": "string" },
+        "hourlyRate": { "type": "number" },
+        "verifiedAdult": { "type": "boolean" },
+        "bio": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUserId", "displayName", "category", "personaRole", "hourlyRate", "verifiedAdult", "status", "createdAt", "updatedAt"]
+    },
+    "BuddyBooking": {
+      "title": "BuddyBooking",
+      "description": "18+ verified social companion or gaming buddy booking record",
+      "type": "object",
+      "properties": {
+        "bookerUserId": { "type": "string" },
+        "buddyOwnerId": { "type": "string" },
+        "buddyListingId": { "type": "string" },
+        "buddyName": { "type": "string" },
+        "personaRole": { "type": "string" },
+        "hours": { "type": "integer" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "COMPLETED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookerUserId", "buddyOwnerId", "buddyListingId", "buddyName", "hours", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "ShopProduct": {
+      "title": "ShopProduct",
+      "description": "Multi-vendor product listing with live commerce analytics counters",
+      "type": "object",
+      "properties": {
+        "vendorUserId": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "stockCount": { "type": "integer" },
+        "liveSalesCount": { "type": "integer" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vendorUserId", "vendorName", "title", "category", "price", "stockCount", "liveSalesCount", "status", "createdAt", "updatedAt"]
+    },
+    "ShopOrder": {
+      "title": "ShopOrder",
+      "description": "Multi-vendor order with buyer delivery address and simulated payment confirmation",
+      "type": "object",
+      "properties": {
+        "buyerUserId": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "phone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "status": { "type": "string", "enum": ["PAID", "SHIPPED", "DELIVERED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerUserId", "recipientName", "phone", "deliveryAddress", "itemsSummary", "totalAmount", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Encrypted and auto-translated chat thread between participants",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "targetLanguage": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "e2eeFingerprint": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "participantUids", "targetLanguage", "e2eeFingerprint", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual encrypted and auto-translated chat message",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "originalText": { "type": "string" },
+        "translatedText": { "type": "string" },
+        "sourceLang": { "type": "string" },
+        "targetLang": { "type": "string" },
+        "encryptedPayload": { "type": "string" },
+        "ivBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "participantUids", "originalText", "translatedText", "sourceLang", "targetLang", "encryptedPayload", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, wallet balances, XP/level, and preferences"
+    },
+    "/users/{userId}/private_contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/PrivateContact" },
+      "description": "User delivery contact PII"
+    },
+    "/users/{userId}/wallet_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "User wallet ledger for coin top-ups and gift sending"
+    },
+    "/pk_battles/{battleId}": {
+      "schema": { "$ref": "#/entities/PkBattle" },
+      "description": "Live two-creator PK Battle arenas and gift battle scores"
+    },
+    "/moments/{momentId}": {
+      "schema": { "$ref": "#/entities/MomentPost" },
+      "description": "Social feed daily moments and trending Seeds"
+    },
+    "/live_streams/{streamId}": {
+      "schema": { "$ref": "#/entities/LiveStreamRoom" },
+      "description": "QQ-style live shopping rooms"
+    },
+    "/live_streams/{streamId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/LiveComment" },
+      "description": "Live translated comments inside a stream room"
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/ReelItem" },
+      "description": "Short vertical reels and offline-edited uploads"
+    },
+    "/buddy_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/BuddyListing" },
+      "description": "Matchmaking, 18+ companion personas, and gaming buddy listings"
+    },
+    "/buddy_bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BuddyBooking" },
+      "description": "18+ verified buddy session bookings"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/ShopProduct" },
+      "description": "Multi-vendor shop catalog"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/ShopOrder" },
+      "description": "Multi-vendor orders with delivery details"
+    },
+    "/chat_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "E2EE and auto-translated chat threads"
+    },
+    "/chat_threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Encrypted and auto-translated chat messages"
+    }
+  }
+}

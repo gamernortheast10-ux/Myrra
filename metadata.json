@@ -1,0 +1,6 @@
+{
+  "name": "VibeLink",
+  "description": "All-in-one social feed, short reels, live commerce, verified 18+ buddy matching, nearby discovery, and real-time translated chat and voice app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
